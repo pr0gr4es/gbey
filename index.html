@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { margin: 0; background: #0a0000; font-family: 'Tahoma', sans-serif; overflow-x: hidden; }
+        
+        .stars-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 4s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.9; } }
+
+        #start-screen { height: 100vh; display: flex; justify-content: center; align-items: center; color: white; cursor: pointer; text-align: center; }
+
+        .content-section { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: opacity 1s; }
+        .box { width: 85%; max-width: 500px; padding: 40px; background: rgba(20, 0, 0, 0.7); border: 1px solid #800000; border-radius: 20px; color: white; text-align: center; backdrop-filter: blur(12px); box-shadow: 0 0 25px rgba(128,0,0,0.6); font-size: 1.3rem; line-height: 1.8; }
+
+        /* جوڵەی دڵەکە */
+        .heart { display: inline-block; cursor: pointer; font-size: 2rem; animation: beat 1s infinite alternate; margin-top: 20px; }
+        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.3); } }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="stars"></div>
+
+<div id="start-screen" onclick="showContent()"><h1>تەنها کرتەیەک بکە... 🥀</h1></div>
+
+<div id="main-content" style="display: none;">
+    <div class="content-section" id="s1"><div class="box">ڕۆیشتنت ئەوەی فێر کردم کە 'هەموو کەسێک شایەنی مانەوە نییە'.<br><span class="heart" onclick="next(1)">🖤</span></div></div>
+    <div class="content-section" id="s2"><div class="box">تۆ دەرگاکەت داخست، منیش متمانەی خۆمم لە پشت دەرگاکەوە بەجێهێشت.<br><span class="heart" onclick="next(2)">🖤</span></div></div>
+    <div class="content-section" id="s3"><div class="box">چیتر چاوەڕێی هاتنەوەی کەسێک ناکەم کە نەزانێت چۆن دڵی کەسێک بپارێزێت.<br><span class="heart" onclick="next(3)">🖤</span></div></div>
+    <div class="content-section" id="s4"><div class="box">ماڵئاوا💐، چیتر ڕێگەت نەیەتەوە ڕێگام . <br><button onclick="location.reload()" style="margin-top:20px; background:#800000; border:none; padding:10px 20px; color:white; border-radius:8px; cursor:pointer;">گەڕانەوە بۆ سەرەتا</button></div></div>
+</div>
+
+<video id="audio" loop style="display: none;"><source src="mndarya.mp4" type="video/mp4"></video>
+
+<script>
+    const stars = document.getElementById('stars');
+    for(let i=0; i<150; i++) {
+        let s = document.createElement('div');
+        s.className = 'star';
+        s.style.width = s.style.height = Math.random()*3 + 'px';
+        s.style.left = Math.random()*100 + 'vw';
+        s.style.top = Math.random()*600 + 'vh';
+        s.style.animationDelay = Math.random()*4 + 's';
+        stars.appendChild(s);
+    }
+
+    function showContent() {
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('audio').play();
+        document.getElementById('s1').style.opacity = "1";
+    }
+
+    function next(id) {
+        let nextEl = document.getElementById('s' + (id + 1));
+        if(nextEl) {
+            nextEl.style.opacity = "1";
+            nextEl.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+</script>
+</body>
+</html>
